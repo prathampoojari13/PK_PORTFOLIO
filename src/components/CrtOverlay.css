@@ -1,0 +1,65 @@
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-crt);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Subtle horizontal CRT scanlines */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(242, 240, 247, 0) 0px,
+    rgba(242, 240, 247, 0) 2px,
+    rgba(8, 9, 13, 0.24) 3px,
+    rgba(8, 9, 13, 0.24) 4px
+  );
+  opacity: 0.42;
+}
+
+/* Cinema edge vignette framing the 3D viewport */
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 50%,
+    transparent 45%,
+    rgba(8, 9, 13, 0.55) 85%,
+    rgba(8, 9, 13, 0.88) 100%
+  );
+}
+
+/* Restrained single-line CRT sync sweep */
+.crt-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(83, 184, 255, 0.16) 35%,
+    rgba(120, 101, 255, 0.2) 65%,
+    transparent 100%
+  );
+  opacity: 0.55;
+  animation: crtSweep 9s linear infinite;
+}
+
+@keyframes crtSweep {
+  0% {
+    transform: translateY(-10vh);
+  }
+  100% {
+    transform: translateY(110vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-sweep {
+    display: none;
+  }
+}

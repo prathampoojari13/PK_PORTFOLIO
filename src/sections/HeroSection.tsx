@@ -9,11 +9,14 @@ export function HeroSection() {
 
       <div className="container hero-grid">
         <div className="hero-content">
-          <p className="type-eyebrow hero-eyebrow">
-            Computer Science &amp; Engineering · {PROFILE.institution}
-          </p>
+          <div className="hero-hud-tag">
+            <span className="hero-status-dot" aria-hidden="true" />
+            <span className="type-eyebrow">
+              SYS.01 // {PROFILE.institution} · {PROFILE.location}
+            </span>
+          </div>
 
-          <h1 id="hero-heading" className="type-hero hero-title">
+          <h1 id="hero-heading" className="type-hero hero-title" data-text={PROFILE.name}>
             {PROFILE.name}
           </h1>
 
@@ -63,12 +66,12 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right column intentionally reserved for the 3D faceless sculpture on desktop */}
+        {/* Right column reserved for the procedural VoxelBust in the 3D scene */}
         <div className="hero-sculpture-spacer" aria-hidden="true" />
       </div>
 
       <a href="#open-source" className="hero-scroll-indicator" aria-label="Scroll to Open Source">
-        <span className="hero-scroll-label">Scroll to explore</span>
+        <span className="hero-scroll-label">SCROLL // ENTER 3D ARCHIVE</span>
         <ArrowDown size={14} aria-hidden="true" className="hero-scroll-icon" />
       </a>
     </section>

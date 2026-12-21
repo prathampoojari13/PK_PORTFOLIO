@@ -6,7 +6,7 @@ import { useWebGLSupport } from '../../hooks/useWebGLSupport';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { SceneEnvironment } from './SceneEnvironment';
 import { CameraRig } from './CameraRig';
-import { FacelessSculpture } from './FacelessSculpture';
+import { VoxelBust } from './VoxelBust';
 import { OpenSourceGallery3D } from './OpenSourceGallery3D';
 import { ProjectsShowcase3D, type ProjectId } from './ProjectsShowcase3D';
 import { OverlookHorizon3D } from './OverlookHorizon3D';
@@ -113,7 +113,7 @@ export function PortfolioCanvas({
               tier={tier}
               reducedMotion={reducedMotion}
             />
-            <FacelessSculpture tier={tier} reducedMotion={reducedMotion} />
+            <VoxelBust tier={tier} reducedMotion={reducedMotion} />
             <OpenSourceGallery3D
               activeId={activeContributionId}
               onSelect={onSelectContribution}

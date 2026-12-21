@@ -87,11 +87,11 @@ export function SceneEnvironment({ tier, reducedMotion }: SceneEnvironmentProps)
   return (
     <>
       <color attach="background" args={['#08090D']} />
-      <fogExp2 attach="fog" args={['#151321', 0.042]} />
+      <fogExp2 attach="fog" args={['#14151B', 0.042]} />
 
       {/* Restrained atmospheric fill */}
-      <hemisphereLight args={['#151321', '#08090D', 0.85]} />
-      <ambientLight intensity={0.22} color="#151321" />
+      <hemisphereLight args={['#14151B', '#08090D', 0.9]} />
+      <ambientLight intensity={0.22} color="#14151B" />
 
       {/* Architectural spatial grid floor */}
       <lineSegments geometry={railGeo}>

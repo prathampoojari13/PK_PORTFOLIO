@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { Navbar } from './components/Navbar';
+import { CrtOverlay } from './components/CrtOverlay';
 import { HeroSection } from './sections/HeroSection';
 import { OpenSourceSection } from './sections/OpenSourceSection';
 import { ProjectsSection } from './sections/ProjectsSection';
@@ -33,6 +34,8 @@ export function App() {
           onSelectProject={setActiveProjectId}
         />
       </Suspense>
+
+      <CrtOverlay />
 
       <Navbar />
 

@@ -1,22 +1,25 @@
 :root {
-  /* Core Palette — PK Portfolio */
+  /* Core Palette — PK Portfolio (Experimental 3D Redesign) */
   --bg-obsidian: #08090d;
-  --bg-midnight: #151321;
-  --accent-violet: #7865ff;
+  --bg-charcoal: #14151b;
+  --bg-midnight: #14151b;
   --accent-ice: #53b8ff;
+  --accent-violet: #7865ff;
+  --accent-signal: #ff303f;
   --text-primary: #f2f0f7;
 
   /* Derived Surfaces & Borders */
-  --surface-glass: rgba(14, 13, 22, 0.58);
-  --surface-glass-strong: rgba(14, 13, 22, 0.84);
-  --surface-midnight: rgba(21, 19, 33, 0.72);
-  --border-subtle: rgba(242, 240, 247, 0.11);
-  --border-hover: rgba(242, 240, 247, 0.24);
-  --border-violet: rgba(120, 101, 255, 0.42);
-  --border-ice: rgba(83, 184, 255, 0.38);
+  --surface-glass: rgba(12, 13, 19, 0.66);
+  --surface-glass-strong: rgba(12, 13, 19, 0.88);
+  --surface-midnight: rgba(20, 21, 27, 0.78);
+  --border-subtle: rgba(242, 240, 247, 0.12);
+  --border-hover: rgba(242, 240, 247, 0.28);
+  --border-violet: rgba(120, 101, 255, 0.45);
+  --border-ice: rgba(83, 184, 255, 0.42);
+  --border-signal: rgba(255, 48, 63, 0.45);
 
   /* Text Hierarchy */
-  --text-secondary: rgba(242, 240, 247, 0.8);
+  --text-secondary: rgba(242, 240, 247, 0.82);
   --text-muted: rgba(242, 240, 247, 0.62);
 
   /* Typography */
@@ -25,23 +28,24 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid Type Scale */
-  --text-hero: clamp(2.65rem, 6.8vw, 6.1rem);
-  --text-section: clamp(1.95rem, 4.2vw, 3.6rem);
+  --text-hero: clamp(2.85rem, 7.4vw, 6.5rem);
+  --text-section: clamp(2rem, 4.4vw, 3.75rem);
   --text-title: clamp(1.25rem, 2.1vw, 1.75rem);
   --text-body: clamp(0.95rem, 1.05vw, 1.0625rem);
   --text-sm: 0.875rem;
   --text-xs: 0.75rem;
 
   /* Layout & Spacing */
-  --container-max: 1360px;
+  --container-max: 1380px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --section-pad-y: clamp(5rem, 10vh, 8.5rem);
-  --nav-height: 72px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --nav-height: 70px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
 
   /* Elevation & Layering */
   --z-canvas: 0;
+  --z-crt: 5;
   --z-content: 10;
   --z-nav: 40;
   --z-overlay: 60;
