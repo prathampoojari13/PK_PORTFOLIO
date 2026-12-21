@@ -1,30 +1,51 @@
 export interface SkillGroup {
+  id: string;
   category: string;
   items: string[];
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: 'Languages',
+    id: 'languages',
+    category: 'Programming Languages',
     items: ['C', 'C++', 'Python', 'TypeScript', 'HTML / CSS'],
   },
   {
-    category: 'Frameworks & Web',
-    items: ['React', 'FastAPI'],
+    id: 'frontend',
+    category: 'Frontend Development',
+    items: ['React'],
   },
   {
-    category: 'Databases & Tooling',
-    items: ['PostgreSQL', 'MySQL', 'Git', 'GitHub'],
+    id: 'backend',
+    category: 'Backend Development',
+    items: ['FastAPI'],
   },
   {
-    category: 'Core & AI',
-    items: ['Data Structures & Algorithms', 'Google ADK', 'Gemini'],
+    id: 'databases',
+    category: 'Databases',
+    items: ['PostgreSQL', 'MySQL'],
+  },
+  {
+    id: 'tools',
+    category: 'Tools & Version Control',
+    items: ['Git', 'GitHub'],
+  },
+  {
+    id: 'ai',
+    category: 'AI & Agent Tooling',
+    items: ['Google ADK', 'Gemini'],
+  },
+  {
+    id: 'fundamentals',
+    category: 'CS Fundamentals',
+    items: ['Data Structures & Algorithms'],
   },
 ];
 
 export const INTERESTS: string[] = [
-  'Open-Source Engineering',
-  'Full-Stack Systems',
-  'Developer Tooling',
-  'Applied AI & Agents',
+  'Software Engineering',
+  'Open-Source Contributions',
+  'Backend Systems & Databases',
+  'Civic Technology',
+  'AI-Assisted Developer Tooling',
 ];

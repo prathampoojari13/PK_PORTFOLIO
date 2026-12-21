@@ -9,6 +9,7 @@ import { CameraRig } from './CameraRig';
 import { FacelessSculpture } from './FacelessSculpture';
 import { OpenSourceGallery3D } from './OpenSourceGallery3D';
 import { ProjectsShowcase3D, type ProjectId } from './ProjectsShowcase3D';
+import { OverlookHorizon3D } from './OverlookHorizon3D';
 import './PortfolioCanvas.css';
 
 interface PortfolioCanvasProps {
@@ -69,6 +70,7 @@ export function PortfolioCanvas({
             tier={tier}
             reducedMotion={reducedMotion}
           />
+          <OverlookHorizon3D tier={tier} reducedMotion={reducedMotion} />
         </Suspense>
       </Canvas>
     </div>

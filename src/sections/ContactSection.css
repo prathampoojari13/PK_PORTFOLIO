@@ -1,0 +1,125 @@
+.contact-section {
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.contact-panel {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background: rgba(8, 9, 13, 0.84);
+  border-color: var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact-lead {
+  max-width: 600px;
+}
+
+.contact-title {
+  margin: 0.65rem 0 0;
+}
+
+.contact-desc {
+  margin: 0.9rem 0 0;
+}
+
+.contact-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: rgba(21, 19, 33, 0.64);
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.contact-card:hover {
+  border-color: var(--accent-ice);
+  transform: translateY(-2px);
+}
+
+.contact-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.contact-icon {
+  color: var(--accent-violet);
+}
+
+.contact-arrow {
+  color: var(--text-muted);
+}
+
+.contact-card:hover .contact-arrow {
+  color: var(--accent-ice);
+}
+
+.contact-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-card-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.contact-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.footer-bar {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-bar .type-meta {
+  margin: 0;
+}
+
+.footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.footer-top-link:hover {
+  color: var(--accent-ice);
+}
+
+@media (max-width: 820px) {
+  .contact-links-grid {
+    grid-template-columns: 1fr;
+  }
+}

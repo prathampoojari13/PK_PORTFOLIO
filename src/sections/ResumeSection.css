@@ -1,0 +1,66 @@
+.resume-section {
+  position: relative;
+}
+
+.resume-card {
+  padding: clamp(1.6rem, 3.5vw, 2.75rem);
+  background: rgba(8, 9, 13, 0.8);
+  border-color: var(--border-violet);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.resume-info {
+  max-width: 640px;
+}
+
+.resume-title {
+  margin: 0.65rem 0 0;
+}
+
+.resume-desc {
+  margin: 0.9rem 0 0;
+}
+
+.resume-setup-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(83, 184, 255, 0.36);
+  background: rgba(21, 19, 33, 0.68);
+}
+
+.resume-setup-icon {
+  color: var(--accent-ice);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.resume-setup-box code {
+  color: var(--accent-ice);
+  font-family: var(--font-mono);
+}
+
+.resume-actions,
+.resume-disabled-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.resume-btn-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.resume-btn-disabled:hover {
+  transform: none;
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
