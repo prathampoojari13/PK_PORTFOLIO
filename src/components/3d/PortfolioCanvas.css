@@ -1,0 +1,27 @@
+.canvas-shell,
+.canvas-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+  background-color: var(--bg-obsidian);
+}
+
+.canvas-fallback-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 38%, rgba(120, 101, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 28% 70%, rgba(83, 184, 255, 0.12), transparent 42%),
+    linear-gradient(180deg, #08090d 0%, #151321 100%);
+}
+
+.canvas-fallback-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120, 101, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 101, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
