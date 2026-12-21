@@ -75,13 +75,12 @@ export function AboutSection() {
 
             <div
               className="skills-filter-bar"
-              role="tablist"
+              role="group"
               aria-label="Filter skills by category"
             >
               <button
                 type="button"
-                role="tab"
-                aria-selected={selectedGroupId === 'all'}
+                aria-pressed={selectedGroupId === 'all'}
                 onClick={() => setSelectedGroupId('all')}
                 className={`skills-tab ${selectedGroupId === 'all' ? 'is-active' : ''}`}
               >
@@ -91,8 +90,7 @@ export function AboutSection() {
                 <button
                   key={group.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selectedGroupId === group.id}
+                  aria-pressed={selectedGroupId === group.id}
                   onClick={() => setSelectedGroupId(group.id)}
                   className={`skills-tab ${selectedGroupId === group.id ? 'is-active' : ''}`}
                 >

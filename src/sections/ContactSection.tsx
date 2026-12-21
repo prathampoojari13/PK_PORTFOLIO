@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowUp,
   ArrowUpRight,
   Check,
@@ -12,17 +13,36 @@ import {
 import { PROFILE } from '../data/profile';
 import './ContactSection.css';
 
+type CopyState = 'idle' | 'copied' | 'error';
+
 export function ContactSection() {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>('idle');
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
-    if (!navigator.clipboard) return;
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    if (!navigator.clipboard) {
+      setCopyState('error');
+      timerRef.current = window.setTimeout(() => setCopyState('idle'), 3000);
+      return;
+    }
     try {
       await navigator.clipboard.writeText(PROFILE.links.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      setCopyState('copied');
+      timerRef.current = window.setTimeout(() => setCopyState('idle'), 2400);
     } catch {
-      setCopied(false);
+      setCopyState('error');
+      timerRef.current = window.setTimeout(() => setCopyState('idle'), 3000);
     }
   };
 
@@ -97,10 +117,15 @@ export function ContactSection() {
               onClick={handleCopyEmail}
               aria-live="polite"
             >
-              {copied ? (
+              {copyState === 'copied' ? (
                 <>
                   <Check size={14} aria-hidden="true" />
                   <span>Email Copied</span>
+                </>
+              ) : copyState === 'error' ? (
+                <>
+                  <AlertCircle size={14} aria-hidden="true" />
+                  <span>Clipboard Unavailable — Use Email Link</span>
                 </>
               ) : (
                 <>

@@ -70,6 +70,11 @@ button {
   padding-inline: var(--gutter);
 }
 
+.section-shell,
+.hero-section {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
 .section-shell {
   position: relative;
   z-index: var(--z-content);

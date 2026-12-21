@@ -16,8 +16,8 @@
   --border-ice: rgba(83, 184, 255, 0.38);
 
   /* Text Hierarchy */
-  --text-secondary: rgba(242, 240, 247, 0.76);
-  --text-muted: rgba(242, 240, 247, 0.5);
+  --text-secondary: rgba(242, 240, 247, 0.8);
+  --text-muted: rgba(242, 240, 247, 0.62);
 
   /* Typography */
   --font-display: 'Syne', system-ui, -apple-system, sans-serif;
