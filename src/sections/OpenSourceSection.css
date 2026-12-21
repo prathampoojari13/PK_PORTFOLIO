@@ -77,9 +77,9 @@
 }
 
 .oss-index-card.is-selected {
-  background: rgba(21, 19, 33, 0.88);
+  background: rgba(20, 21, 27, 0.9);
   border-color: var(--accent-ice);
-  box-shadow: 0 0 0 1px rgba(83, 184, 255, 0.22);
+  box-shadow: 0 0 0 1px rgba(83, 184, 255, 0.24);
 }
 
 .oss-index-card.is-placeholder:not(.is-selected) {

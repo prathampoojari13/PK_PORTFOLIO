@@ -48,17 +48,17 @@
 /* Asymmetric architectural layout so the 3 projects are visually distinct */
 .project-stage--clean {
   grid-column: span 5;
-  border-top: 2px solid rgba(63, 214, 155, 0.55);
+  border-top: 2px solid rgba(40, 169, 122, 0.72);
 }
 
 .project-stage--fix {
   grid-column: span 7;
-  border-top: 2px solid rgba(83, 184, 255, 0.65);
+  border-top: 2px solid rgba(255, 48, 63, 0.72);
 }
 
 .project-stage--guard {
   grid-column: span 12;
-  border-top: 2px solid rgba(120, 101, 255, 0.7);
+  border-top: 2px solid rgba(120, 101, 255, 0.78);
 }
 
 .project-chamber-meta {

@@ -20,9 +20,9 @@ export const PROJECTS: ProjectShowcase[] = [
   {
     id: 'nammaclean',
     title: 'NammaClean',
-    tagline: 'Municipal Waste-Management Platform',
+    tagline: 'Municipal Solid-Waste Management Prototype',
     description:
-      '[Placeholder — Verify Exact Scope] Municipal waste-management platform focused on structured civic waste operations and collection workflows.',
+      '[Placeholder — Verify Exact Scope] A municipal solid-waste management prototype focused on structured civic waste operations, collection routing, and workflow visibility.',
     problemAddressed:
       '[Placeholder] Specific repository documentation for NammaClean was not publicly indexed; supply verified problem statement and metrics here.',
     architectureHighlights: [
