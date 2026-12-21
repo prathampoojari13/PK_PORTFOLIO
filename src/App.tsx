@@ -2,9 +2,10 @@ import { lazy, Suspense, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
 import { OpenSourceSection } from './sections/OpenSourceSection';
+import { ProjectsSection } from './sections/ProjectsSection';
+import type { ProjectId } from './components/3d/ProjectsShowcase3D';
 import { PROFILE } from './data/profile';
 import { CONTRIBUTIONS } from './data/contributions';
-import { PROJECTS } from './data/projects';
 
 const PortfolioCanvas = lazy(() =>
   import('./components/3d/PortfolioCanvas').then((m) => ({ default: m.PortfolioCanvas }))
@@ -14,6 +15,7 @@ export function App() {
   const [activeContributionId, setActiveContributionId] = useState<string>(
     CONTRIBUTIONS[0]?.id ?? 'oss-slot-01'
   );
+  const [activeProjectId, setActiveProjectId] = useState<ProjectId | null>(null);
 
   return (
     <>
@@ -25,6 +27,8 @@ export function App() {
         <PortfolioCanvas
           activeContributionId={activeContributionId}
           onSelectContribution={setActiveContributionId}
+          activeProjectId={activeProjectId}
+          onSelectProject={setActiveProjectId}
         />
       </Suspense>
 
@@ -38,17 +42,10 @@ export function App() {
           onSelect={setActiveContributionId}
         />
 
-        <section id="projects" className="section-shell" style={{ minHeight: '70vh' }}>
-          <div className="container">
-            <p className="type-eyebrow">02 · Selected Systems</p>
-            <h2 className="type-section" style={{ marginTop: '0.6rem' }}>
-              Selected Projects
-            </h2>
-            <p className="type-meta" style={{ marginTop: '0.75rem' }}>
-              {PROJECTS.map((p) => p.title).join(' · ')} (Stage 5).
-            </p>
-          </div>
-        </section>
+        <ProjectsSection
+          activeProjectId={activeProjectId}
+          onSelectProject={setActiveProjectId}
+        />
 
         <section id="about" className="section-shell" style={{ minHeight: '55vh' }}>
           <div className="container">

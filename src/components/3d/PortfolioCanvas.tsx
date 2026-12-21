@@ -8,16 +8,21 @@ import { SceneEnvironment } from './SceneEnvironment';
 import { CameraRig } from './CameraRig';
 import { FacelessSculpture } from './FacelessSculpture';
 import { OpenSourceGallery3D } from './OpenSourceGallery3D';
+import { ProjectsShowcase3D, type ProjectId } from './ProjectsShowcase3D';
 import './PortfolioCanvas.css';
 
 interface PortfolioCanvasProps {
   activeContributionId: string;
   onSelectContribution: (id: string) => void;
+  activeProjectId: ProjectId | null;
+  onSelectProject: (id: ProjectId) => void;
 }
 
 export function PortfolioCanvas({
   activeContributionId,
   onSelectContribution,
+  activeProjectId,
+  onSelectProject,
 }: PortfolioCanvasProps) {
   const webglSupported = useWebGLSupport();
   const reducedMotion = useReducedMotion();
@@ -55,6 +60,12 @@ export function PortfolioCanvas({
           <OpenSourceGallery3D
             activeId={activeContributionId}
             onSelect={onSelectContribution}
+            tier={tier}
+            reducedMotion={reducedMotion}
+          />
+          <ProjectsShowcase3D
+            activeProjectId={activeProjectId}
+            onSelectProject={onSelectProject}
             tier={tier}
             reducedMotion={reducedMotion}
           />
