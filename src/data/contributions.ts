@@ -1,63 +1,78 @@
+export type ContributionType = 'pull_request' | 'issue';
+
 export type ContributionStatus =
   | 'Merged'
   | 'Open'
+  | 'Closed'
   | 'In Review'
   | 'Placeholder — Unverified';
 
 export interface ContributionRecord {
   id: string;
+  owner: string;
   repository: string;
+  number: number | null;
+  type: ContributionType;
   title: string;
+  status: ContributionStatus;
   problem: string;
   implementation: string;
   technologies: string[];
-  status: ContributionStatus;
   url: string;
   isPlaceholder: boolean;
 }
 
 /**
- * Verified open-source contribution records.
- * Note: Specific external PRs/issues could not be verified from public search alone,
- * so clearly labeled placeholders are provided below until verified links are supplied.
+ * Typed open-source contribution records.
+ * Note: No external PRs or issues have been verified yet from public sources.
+ * Keep `isPlaceholder: true` until real, verifiable GitHub PR/issue URLs are supplied.
  */
 export const CONTRIBUTIONS: ContributionRecord[] = [
   {
     id: 'oss-slot-01',
-    repository: '[Placeholder] organization/repository-name',
-    title: '[Placeholder] Verified Open-Source Pull Request #1',
-    problem:
-      'Placeholder: Describe the upstream issue or edge case addressed in the repository.',
-    implementation:
-      'Placeholder: Summarize the actual code changes, tests, and architectural decisions.',
-    technologies: ['TypeScript', 'Python'],
+    owner: 'placeholder-org',
+    repository: 'upstream-repository-one',
+    number: null,
+    type: 'pull_request',
+    title: 'Sample Slot 01 — Verified Upstream Pull Request',
     status: 'Placeholder — Unverified',
+    problem:
+      'Placeholder: Add the verified issue or bug report context from the upstream repository.',
+    implementation:
+      'Placeholder: Summarize your actual implementation, design trade-offs, and test coverage.',
+    technologies: ['TypeScript', 'React'],
     url: 'https://github.com/prathampoojari13',
     isPlaceholder: true,
   },
   {
     id: 'oss-slot-02',
-    repository: '[Placeholder] organization/repository-name',
-    title: '[Placeholder] Verified Open-Source Pull Request #2',
-    problem:
-      'Placeholder: Describe the bug, performance bottleneck, or feature gap resolved.',
-    implementation:
-      'Placeholder: Summarize the implementation details and review feedback addressed.',
-    technologies: ['React', 'FastAPI'],
+    owner: 'placeholder-org',
+    repository: 'upstream-repository-two',
+    number: null,
+    type: 'pull_request',
+    title: 'Sample Slot 02 — Verified Backend or CLI Contribution',
     status: 'Placeholder — Unverified',
+    problem:
+      'Placeholder: Describe the verified performance, reliability, or API behavior issue addressed.',
+    implementation:
+      'Placeholder: Summarize the verified code changes and maintainer review iterations.',
+    technologies: ['Python', 'FastAPI'],
     url: 'https://github.com/prathampoojari13',
     isPlaceholder: true,
   },
   {
     id: 'oss-slot-03',
-    repository: '[Placeholder] organization/repository-name',
-    title: '[Placeholder] Verified Open-Source Pull Request #3',
-    problem:
-      'Placeholder: Describe the upstream documentation, CLI, or core module improvement.',
-    implementation:
-      'Placeholder: Summarize the verified technical changes submitted upstream.',
-    technologies: ['PostgreSQL', 'Git'],
+    owner: 'placeholder-org',
+    repository: 'upstream-repository-three',
+    number: null,
+    type: 'issue',
+    title: 'Sample Slot 03 — Verified Issue Analysis or Tooling Fix',
     status: 'Placeholder — Unverified',
+    problem:
+      'Placeholder: Document the verified edge case, schema bug, or documentation gap.',
+    implementation:
+      'Placeholder: Summarize the proposed or merged fix and validation steps.',
+    technologies: ['PostgreSQL', 'Git'],
     url: 'https://github.com/prathampoojari13',
     isPlaceholder: true,
   },

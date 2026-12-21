@@ -7,9 +7,18 @@ import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { SceneEnvironment } from './SceneEnvironment';
 import { CameraRig } from './CameraRig';
 import { FacelessSculpture } from './FacelessSculpture';
+import { OpenSourceGallery3D } from './OpenSourceGallery3D';
 import './PortfolioCanvas.css';
 
-export function PortfolioCanvas() {
+interface PortfolioCanvasProps {
+  activeContributionId: string;
+  onSelectContribution: (id: string) => void;
+}
+
+export function PortfolioCanvas({
+  activeContributionId,
+  onSelectContribution,
+}: PortfolioCanvasProps) {
   const webglSupported = useWebGLSupport();
   const reducedMotion = useReducedMotion();
   const tier = useViewportTier();
@@ -43,6 +52,12 @@ export function PortfolioCanvas() {
             reducedMotion={reducedMotion}
           />
           <FacelessSculpture tier={tier} reducedMotion={reducedMotion} />
+          <OpenSourceGallery3D
+            activeId={activeContributionId}
+            onSelect={onSelectContribution}
+            tier={tier}
+            reducedMotion={reducedMotion}
+          />
         </Suspense>
       </Canvas>
     </div>

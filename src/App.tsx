@@ -1,6 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
+import { OpenSourceSection } from './sections/OpenSourceSection';
 import { PROFILE } from './data/profile';
 import { CONTRIBUTIONS } from './data/contributions';
 import { PROJECTS } from './data/projects';
@@ -10,6 +11,10 @@ const PortfolioCanvas = lazy(() =>
 );
 
 export function App() {
+  const [activeContributionId, setActiveContributionId] = useState<string>(
+    CONTRIBUTIONS[0]?.id ?? 'oss-slot-01'
+  );
+
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -17,7 +22,10 @@ export function App() {
       </a>
 
       <Suspense fallback={null}>
-        <PortfolioCanvas />
+        <PortfolioCanvas
+          activeContributionId={activeContributionId}
+          onSelectContribution={setActiveContributionId}
+        />
       </Suspense>
 
       <Navbar />
@@ -25,17 +33,10 @@ export function App() {
       <main id="main-content" style={{ paddingTop: 'var(--nav-height)' }}>
         <HeroSection />
 
-        <section id="open-source" className="section-shell" style={{ minHeight: '70vh' }}>
-          <div className="container">
-            <p className="type-eyebrow">01 · Primary Highlight</p>
-            <h2 className="type-section" style={{ marginTop: '0.6rem' }}>
-              Open-Source Engineering
-            </h2>
-            <p className="type-meta" style={{ marginTop: '0.75rem' }}>
-              {CONTRIBUTIONS.length} spatial gallery slots configured (Stage 4 centerpiece).
-            </p>
-          </div>
-        </section>
+        <OpenSourceSection
+          activeId={activeContributionId}
+          onSelect={setActiveContributionId}
+        />
 
         <section id="projects" className="section-shell" style={{ minHeight: '70vh' }}>
           <div className="container">
