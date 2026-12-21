@@ -228,19 +228,21 @@ export function VoxelBust({ tier, reducedMotion }: VoxelBustProps) {
       const t = state.clock.getElapsedTime();
       group.position.y = -0.08 + Math.sin(t * 0.85) * 0.04;
 
-      // Subtle CRT column pulse on edge silhouettes
-      const dummy = dummyRef.current;
-      for (let i = 0; i < columns.length; i++) {
-        const col = columns[i];
-        if (col.edgeFactor > 0.72) {
-          const wave = Math.sin(t * 2.1 + col.phase) * 0.075;
-          dummy.position.set(col.x, col.y, wave * 0.4);
-          dummy.scale.set(1, 1, Math.max(0.1, col.baseDepth + wave));
-          dummy.updateMatrix();
-          mesh.setMatrixAt(i, dummy.matrix);
+      // Subtle CRT column pulse on edge silhouettes (desktop/tablet only to save mobile GPU/CPU)
+      if (tier !== 'mobile') {
+        const dummy = dummyRef.current;
+        for (let i = 0; i < columns.length; i++) {
+          const col = columns[i];
+          if (col.edgeFactor > 0.72) {
+            const wave = Math.sin(t * 2.1 + col.phase) * 0.075;
+            dummy.position.set(col.x, col.y, wave * 0.4);
+            dummy.scale.set(1, 1, Math.max(0.1, col.baseDepth + wave));
+            dummy.updateMatrix();
+            mesh.setMatrixAt(i, dummy.matrix);
+          }
         }
+        mesh.instanceMatrix.needsUpdate = true;
       }
-      mesh.instanceMatrix.needsUpdate = true;
 
       if (tier === 'desktop') {
         const targetY = baseRotY + pointer.x * 0.24;

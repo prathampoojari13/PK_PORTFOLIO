@@ -99,6 +99,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
+  min-height: 44px;
   padding: 0.78rem 1.3rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);

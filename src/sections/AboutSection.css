@@ -117,7 +117,8 @@
 }
 
 .skills-tab {
-  padding: 0.35rem 0.7rem;
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);

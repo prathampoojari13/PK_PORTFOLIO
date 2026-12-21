@@ -45,6 +45,7 @@
 .resume-setup-box code {
   color: var(--accent-ice);
   font-family: var(--font-mono);
+  word-break: break-word;
 }
 
 .resume-actions,
