@@ -88,14 +88,14 @@ export function ProjectsShowcase3D({
   return (
     <group>
       {/* Chamber ambient & accent lights */}
-      <pointLight position={[-3.2, 2.0, -20.5]} intensity={10} distance={10} color="#3FD69B" />
-      <pointLight position={[0.0, 2.4, -22.5]} intensity={14} distance={12} color="#53B8FF" />
-      <pointLight position={[3.2, 2.0, -24.5]} intensity={12} distance={11} color="#7865FF" />
+      <pointLight position={[-3.2, 2.0, -33.2]} intensity={10} distance={10} color="#3FD69B" />
+      <pointLight position={[0.0, 2.4, -35.8]} intensity={14} distance={12} color="#53B8FF" />
+      <pointLight position={[3.2, 2.0, -38.4]} intensity={12} distance={11} color="#7865FF" />
 
       {/* 1. NammaClean — Civic Operations Route Grid */}
       <group
         ref={cleanRef}
-        position={[-2.4, 0.05, -20.8]}
+        position={[-2.4, 0.05, -33.5]}
         rotation={[0.18, 0.35, 0]}
         onClick={(e) => {
           e.stopPropagation();
@@ -132,7 +132,7 @@ export function ProjectsShowcase3D({
       {/* 2. NammaFix — Spatial Civic Map & Reporting Signal Towers */}
       <group
         ref={fixRef}
-        position={[0.0, 0.2, -22.8]}
+        position={[0.0, 0.2, -36.0]}
         rotation={[0.24, -0.18, 0]}
         onClick={(e) => {
           e.stopPropagation();
@@ -174,7 +174,7 @@ export function ProjectsShowcase3D({
       {/* 3. MigrationGuard — Layered Schema & GO/WARN/NO-GO Decision Chamber */}
       <group
         ref={guardRef}
-        position={[2.4, 0.05, -24.8]}
+        position={[2.4, 0.05, -38.5]}
         rotation={[0.16, -0.35, 0]}
         onClick={(e) => {
           e.stopPropagation();

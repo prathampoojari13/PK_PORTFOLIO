@@ -37,8 +37,8 @@ export function OverlookHorizon3D({ tier, reducedMotion }: OverlookHorizon3DProp
   const segments = tier === 'mobile' ? 40 : 80;
 
   return (
-    <group position={[0, -0.2, -32.0]}>
-      <pointLight position={[0, 2.5, 2.0]} intensity={12} distance={14} color="#7865FF" />
+    <group position={[0, -0.2, -91.5]}>
+      <pointLight position={[0, 2.5, 2.0]} intensity={12} distance={14} color="#FF303F" />
       <pointLight position={[0, -1.2, 1.5]} intensity={8} distance={12} color="#53B8FF" />
 
       {/* Outer orbital horizon ring */}

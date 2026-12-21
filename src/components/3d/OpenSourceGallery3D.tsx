@@ -17,9 +17,9 @@ interface SlotTransform {
 }
 
 const SLOT_TRANSFORMS: SlotTransform[] = [
-  { position: [-1.75, 0.25, -8.8], rotationY: 0.24 },
-  { position: [1.65, 0.05, -11.2], rotationY: -0.26 },
-  { position: [-1.45, 0.3, -13.6], rotationY: 0.2 },
+  { position: [-1.75, 0.25, -15.5], rotationY: 0.24 },
+  { position: [1.65, 0.05, -18.0], rotationY: -0.26 },
+  { position: [-1.45, 0.3, -20.5], rotationY: 0.2 },
 ];
 
 /**
@@ -40,11 +40,11 @@ export function OpenSourceGallery3D({
     const edges = new THREE.EdgesGeometry(slab);
 
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, -1.6, -6.5),
-      new THREE.Vector3(-1.3, -0.3, -8.8),
-      new THREE.Vector3(1.2, -0.45, -11.2),
-      new THREE.Vector3(-1.1, -0.2, -13.6),
-      new THREE.Vector3(0, -0.8, -16.5),
+      new THREE.Vector3(0, -1.6, -13.0),
+      new THREE.Vector3(-1.3, -0.3, -15.5),
+      new THREE.Vector3(1.2, -0.45, -18.0),
+      new THREE.Vector3(-1.1, -0.2, -20.5),
+      new THREE.Vector3(0, -0.8, -23.5),
     ]);
     const spine = new THREE.TubeGeometry(curve, tier === 'mobile' ? 28 : 56, 0.014, 8, false);
 
@@ -84,8 +84,8 @@ export function OpenSourceGallery3D({
   return (
     <group>
       {/* Corridor rim lighting */}
-      <pointLight position={[-3.2, 2.2, -9.5]} intensity={14} distance={14} color="#7865FF" />
-      <pointLight position={[3.2, 1.4, -12.2]} intensity={12} distance={14} color="#53B8FF" />
+      <pointLight position={[-3.2, 2.2, -16.2]} intensity={14} distance={14} color="#7865FF" />
+      <pointLight position={[3.2, 1.4, -19.0]} intensity={12} distance={14} color="#53B8FF" />
 
       {/* Connected spline thread linking the archive monoliths */}
       <mesh geometry={spineGeo}>

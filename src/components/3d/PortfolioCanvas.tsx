@@ -75,7 +75,7 @@ export function PortfolioCanvas({
   const webglSupported = useWebGLSupport();
   const reducedMotion = useReducedMotion();
   const tier = useViewportTier();
-  const scrollProgressRef = useScrollProgress(webglSupported);
+  const zoneProgressRef = useScrollProgress(webglSupported);
   const [isPageHidden, setIsPageHidden] = useState<boolean>(
     typeof document !== 'undefined' ? document.hidden : false
   );
@@ -107,9 +107,13 @@ export function PortfolioCanvas({
         >
           <Suspense fallback={null}>
             <DemandInvalidator active={useDemandLoop} />
-            <SceneEnvironment tier={tier} reducedMotion={reducedMotion} />
+            <SceneEnvironment
+              zoneProgressRef={zoneProgressRef}
+              tier={tier}
+              reducedMotion={reducedMotion}
+            />
             <CameraRig
-              scrollProgressRef={scrollProgressRef}
+              zoneProgressRef={zoneProgressRef}
               tier={tier}
               reducedMotion={reducedMotion}
             />
