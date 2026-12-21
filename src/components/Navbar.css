@@ -5,10 +5,10 @@
   right: 0;
   height: var(--nav-height);
   z-index: var(--z-nav);
-  background: rgba(8, 9, 13, 0.72);
+  background: rgba(8, 9, 13, 0.48);
   border-bottom: 1px solid var(--border-subtle);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nav-inner {

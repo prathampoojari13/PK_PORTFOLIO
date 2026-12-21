@@ -9,7 +9,9 @@ import { CameraRig } from './CameraRig';
 import { VoxelBust } from './VoxelBust';
 import { OpenSourceGallery3D } from './OpenSourceGallery3D';
 import { ProjectsShowcase3D, type ProjectId } from './ProjectsShowcase3D';
-import { OverlookHorizon3D } from './OverlookHorizon3D';
+import { AboutSkills3D } from './AboutSkills3D';
+import { ResumeVault3D } from './ResumeVault3D';
+import { ContactAlley3D } from './ContactAlley3D';
 import './PortfolioCanvas.css';
 
 interface PortfolioCanvasProps {
@@ -130,7 +132,9 @@ export function PortfolioCanvas({
               tier={tier}
               reducedMotion={reducedMotion}
             />
-            <OverlookHorizon3D tier={tier} reducedMotion={reducedMotion} />
+            <AboutSkills3D tier={tier} reducedMotion={reducedMotion} />
+            <ResumeVault3D tier={tier} reducedMotion={reducedMotion} />
+            <ContactAlley3D tier={tier} reducedMotion={reducedMotion} />
           </Suspense>
         </Canvas>
       </div>
